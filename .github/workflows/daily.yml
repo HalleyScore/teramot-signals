@@ -40,8 +40,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Not energia_ckan: its portal does not answer GitHub's servers (docs/sources/energia_ckan.md).
         source:
-          [bcra, datos_gob_ar, energia_ckan, argentinadatos, georef, open_meteo, indec, unr_dataverse]
+          [bcra, datos_gob_ar, argentinadatos, georef, open_meteo, indec, unr_dataverse]
     env:
       SIGNALS_OUTPUT_ROOT: ${{ inputs.output || vars.SIGNALS_OUTPUT_ROOT }}
     steps:

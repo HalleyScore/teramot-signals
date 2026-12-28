@@ -1,9 +1,15 @@
 # Source: energia_ckan — fuel pump prices
 
-> **Network reachability:** `datos.energia.gob.ar` may be unreachable from some networks
-> ("No route to host") while every other source works. When that happens the run ends in
-> `failed` with the error in the contract, and the catalog publishes an empty typed view, so
-> `argentina_pulse` still compiles without the fuel section.
+> **Not in the daily run (checked 2026-12-28).** Two reasons:
+>
+> 1. `datos.energia.gob.ar` answers from Argentina and times out from GitHub's servers.
+> 2. The portal replaced both resources: the ids below return 404. The new ones have no datastore,
+>    so `datastore_search` cannot read them; they are only CSV downloads. Current prices is now
+>    `3805dd67-4b26-456f-8d9f-261ccd37bb4a` and historical prices `d73d28c3-e8aa-45d6-a98c-ad38df501827`.
+>
+> To bring it back: read the CSV instead of the datastore, and run it from a machine in Argentina.
+> Meanwhile the catalog publishes an empty typed view, so `argentina_pulse` still compiles without
+> the fuel section.
 
 - **Base URL:** `http://datos.energia.gob.ar` — **the portal redirects https → http.** The
   download travels in clear text; integrity is checked by `expected_schema` and partition hash,
